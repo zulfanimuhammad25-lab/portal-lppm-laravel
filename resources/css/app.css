@@ -6,6 +6,75 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-title: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #0f294a;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #ebf1ff;
+    --color-on-primary-container: #0f294a;
+    --color-secondary: #0d9488;
+    --color-on-secondary: #00201d;
+    --color-secondary-container: #ccfbf1;
+    --color-on-secondary-container: #003732;
+    --color-tertiary: #d97706;
+    --color-on-tertiary: #2f1500;
+    --color-tertiary-container: #fef3c7;
+    --color-on-tertiary-container: #4d2600;
+    --color-status-open: #dcfce7;
+    --color-on-status-open: #166534;
+    --color-status-upcoming: #fef3c7;
+    --color-on-status-upcoming: #92400e;
+    --color-status-closed: #f1f5f9;
+    --color-on-status-closed: #475569;
+    --color-surface: #ffffff;
+    --color-on-surface: #0f172a;
+    --color-surface-secondary: #f8fafc;
+    --color-on-surface-secondary: #334155;
+    --color-on-surface-variant: #475569;
+    --color-outline: #cbd5e1;
+    --color-outline-variant: #e2e8f0;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-surface-secondary text-on-surface font-body antialiased;
+    }
+
+    input,
+    select,
+    textarea {
+        @apply bg-surface;
+    }
 }

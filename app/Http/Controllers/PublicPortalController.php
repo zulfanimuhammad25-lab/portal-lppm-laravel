@@ -19,7 +19,7 @@ class PublicPortalController extends Controller
     {
         $grants = Grant::where('status', GrantStatus::Open)
             ->orderBy('deadline_date')
-            ->limit(6)
+            ->limit(3)
             ->get();
 
         $news = News::where('status', ContentStatus::Published)
@@ -27,9 +27,30 @@ class PublicPortalController extends Controller
             ->limit(3)
             ->get();
 
+        $announcements = Announcement::where('status', ContentStatus::Published)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('published_at')
+            ->limit(4)
+            ->get();
+
+        $programs = StudyProgram::where('is_active', true)
+            ->orderBy('faculty')
+            ->limit(4)
+            ->get();
+
+        $facilities = Facility::where('is_active', true)->latest()->limit(3)->get();
+
         return view('public.home', [
             'grants' => $grants,
             'news' => $news,
+            'announcements' => $announcements,
+            'programs' => $programs,
+            'facilities' => $facilities,
+            'stats' => [
+                'open_grants' => Grant::where('status', GrantStatus::Open)->count(),
+                'penelitian' => Grant::where('category', 'penelitian')->count(),
+                'pengabdian' => Grant::where('category', 'pengabdian')->count(),
+            ],
             'profile' => InstitutionProfile::pluck('value', 'key'),
             'chairPhoto' => InstitutionProfile::where('key', 'chair_photo')->first()?->imageUrl(),
         ]);

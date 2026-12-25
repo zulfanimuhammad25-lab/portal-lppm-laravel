@@ -1,0 +1,23 @@
+# Rahasia — jangan pernah ikut deployment
+.env
+.env.*
+!.env.example
+
+# Tidak dipakai saat runtime di serverless
+/node_modules
+/vendor
+/.git
+/docs
+/design
+/tests
+/database
+/storage/logs
+/storage/pail
+AGENTS.md
+README.md
+.phpunit.result.cache
+.phpunit.cache
+.phpactor.json
+.editorconfig
+Thumbs.db
+.DS_Store

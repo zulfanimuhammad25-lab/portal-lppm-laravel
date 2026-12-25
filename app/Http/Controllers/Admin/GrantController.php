@@ -34,6 +34,12 @@ class GrantController extends Controller
             'grants' => $grants,
             'categories' => GrantCategory::cases(),
             'statuses' => GrantStatus::cases(),
+            'summary' => [
+                'total' => Grant::count(),
+                'open' => Grant::where('status', GrantStatus::Open)->count(),
+                'upcoming' => Grant::where('status', GrantStatus::Upcoming)->count(),
+                'closed' => Grant::where('status', GrantStatus::Closed)->count(),
+            ],
         ]);
     }
 
