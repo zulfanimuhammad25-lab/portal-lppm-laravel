@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Info Hibah — Panel Admin LPPM (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'secondary': '#0D9488',
+        'on-secondary': '#00201D',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003732',
+        'tertiary': '#D97706',
+        'on-tertiary': '#2F1500',
+        'tertiary-container': '#FEF3C7',
+        'on-tertiary-container': '#4D2600',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#166534',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#92400E',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F8FAFC',
+        'on-surface-secondary': '#334155',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '40px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col w-full" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Topbar Mobile + Toggle Drawer -->
+    <header class="h-14 bg-surface border-b border-outline-variant px-gutter-md flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-drawer" aria-label="Buka menu admin" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-surface text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Admin LPPM</span>
+      </div>
+      <span class="px-2.5 py-0.5 bg-secondary text-on-secondary font-label text-label-md rounded-full">Admin</span>
+    </header>
+
+    <!-- Slide-over Drawer Sidebar -->
+    <aside id="admin-drawer" hidden class="bg-primary text-on-primary px-gutter-md py-gutter-md flex flex-col gap-gutter-sm border-b border-on-primary/20">
+      <nav aria-label="Menu Admin Mobile" class="flex flex-col gap-1">
+        <a href="#dashboard" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Dashboard</a>
+        <a href="#info-hibah" class="px-3 py-2 rounded-lg font-label text-label-lg bg-secondary text-on-secondary">Info Hibah</a>
+        <a href="#berita" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Berita</a>
+        <a href="#pengumuman" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Pengumuman</a>
+        <a href="#fasilitas" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Fasilitas</a>
+        <div class="mt-2 pt-3 pb-1 px-3 border-t border-on-primary/15">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-container/80 uppercase">Khusus Admin</span>
+        </div>
+        <a href="#prodi" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Program Studi</a>
+        <a href="#profil-lppm" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Profil LPPM</a>
+        <a href="#pengguna" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary-container">Manajemen Pengguna</a>
+      </nav>
+      <div class="pt-gutter-sm border-t border-on-primary/20 flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Dr. Ratna Kusuma</span>
+        <button type="button" class="px-3 py-1.5 border border-on-primary/40 rounded-lg font-label text-label-md text-on-primary">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 1. Header Halaman -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Manajemen Info Hibah</h1>
+        <a href="#form-hibah-mob" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 bg-secondary text-on-secondary font-label text-label-lg rounded-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Hibah</span>
+        </a>
+      </div>
+
+      <!-- 2. Grid 2x2 Kartu Statistik -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Hibah</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">18</span>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-status-open">Sedang Dibuka</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">7</span>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-status-upcoming">Segera Dibuka</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">4</span>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ditutup</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">7</span>
+        </div>
+      </section>
+
+      <!-- 3. Kartu Tabel Data (Horizontal Scroll Wrapper Halus) -->
+      <section class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+        <div class="p-gutter-md border-b border-outline-variant flex flex-col gap-gutter-xs">
+          <input type="text" placeholder="Cari judul atau skema..." class="w-full min-h-[44px] px-3 py-2 bg-surface-secondary border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <select aria-label="Filter kategori" class="w-full min-h-[44px] px-2.5 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option>Semua Kategori</option>
+              <option>Penelitian</option>
+              <option>Pengabdian</option>
+            </select>
+            <select aria-label="Filter status" class="w-full min-h-[44px] px-2.5 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option>Semua Status</option>
+              <option>Dibuka</option>
+              <option>Segera</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="px-gutter-md py-2 bg-surface-secondary border-b border-outline-variant flex items-center gap-1.5 text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swipe</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Geser tabel ke samping untuk melihat seluruh kolom</span>
+        </div>
+
+        <div class="overflow-x-auto scroll-smooth overscroll-x-contain">
+          <table class="w-full min-w-[600px] text-left border-collapse">
+            <thead class="bg-surface-secondary border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-label text-label-md">Judul &amp; Skema</th>
+                <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-label text-label-md">Plafon</th>
+                <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-label text-label-md">Status</th>
+                <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-label text-label-md text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary block">Hibah Riset Unggulan Terapan</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Penelitian • 30 Apr 2026</span>
+                </td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface tabular-nums">Rp 150.000.000</td>
+                <td class="px-gutter-md py-3">
+                  <span class="px-2.5 py-1 bg-status-open text-on-status-open font-label text-label-md rounded-full">Dibuka</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Edit" class="p-1.5 text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                    <button type="button" aria-label="Hapus" class="p-1.5 text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary block">Pemberdayaan Desa Mandiri</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pengabdian • 22 Apr 2026</span>
+                </td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-on-surface tabular-nums">Rp 65.000.000</td>
+                <td class="px-gutter-md py-3">
+                  <span class="px-2.5 py-1 bg-status-open text-on-status-open font-label text-label-md rounded-full">Dibuka</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" aria-label="Edit" class="p-1.5 text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                    <button type="button" aria-label="Hapus" class="p-1.5 text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Form Tambah / Edit Hibah (1 Kolom Mobile) -->
+      <section id="form-hibah-mob" class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Form Tambah / Edit Hibah</h2>
+        <form class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="judul-mob" class="font-label text-label-md text-on-surface">Judul Hibah</label>
+            <input id="judul-mob" type="text" value="Hibah Riset Unggulan Terapan" class="w-full min-h-[44px] px-3 py-2 border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="slug-mob" class="font-label text-label-md text-on-surface">Slug URL</label>
+            <input id="slug-mob" type="text" value="hibah riset terapan!" aria-invalid="true" class="w-full min-h-[44px] px-3 py-2 border border-error rounded-lg font-body text-body-md text-on-surface focus:border-error focus:ring-error">
+            <div class="flex items-start gap-1 text-error">
+              <span class="material-symbols-outlined text-[15px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-error">Format slug tidak valid. Gunakan huruf kecil dan tanda hubung (-).</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="kat-mob-form" class="font-label text-label-md text-on-surface">Kategori</label>
+            <select id="kat-mob-form" class="w-full min-h-[44px] px-3 py-2 border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option>Penelitian</option>
+              <option>Pengabdian</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="st-mob-form" class="font-label text-label-md text-on-surface">Status</label>
+            <select id="st-mob-form" class="w-full min-h-[44px] px-3 py-2 border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option>Dibuka</option>
+              <option>Segera</option>
+              <option>Ditutup</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Unggah Poster (16:9)</span>
+            <div class="border-2 border-dashed border-outline rounded-xl p-gutter-md bg-surface-secondary flex flex-col items-center text-center gap-1">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Pilih berkas JPG/PNG (Maks. 2 MB)</span>
+            </div>
+          </div>
+          <button type="button" class="w-full min-h-[44px] bg-primary text-on-primary font-label text-label-lg rounded-lg mt-1">Simpan Hibah</button>
+        </form>
+      </section>
+
+      <!-- Contoh Modal Konfirmasi Hapus -->
+      <section class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md" aria-label="Contoh Modal Konfirmasi Hapus">
+        <div class="flex items-start gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Hapus Data Hibah?</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Apakah Anda yakin ingin menghapus <strong>Hibah Riset Unggulan Terapan</strong>?
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[44px] bg-surface border border-outline-variant text-primary font-label text-label-lg rounded-lg">Batal</button>
+          <button type="button" class="min-h-[44px] bg-error text-on-error font-label text-label-lg rounded-lg">Ya, Hapus</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('admin-menu-toggle');
+      const drawer = document.getElementById('admin-drawer');
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const isOpen = !drawer.hasAttribute('hidden');
+        if (isOpen) { drawer.setAttribute('hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); }
+        else { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    })();
+  </script>
+
+
+</body></html>

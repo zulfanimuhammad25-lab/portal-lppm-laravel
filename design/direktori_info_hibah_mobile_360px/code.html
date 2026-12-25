@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info Hibah Penelitian &amp; Pengabdian — LPPM Universitas (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'secondary': '#0D9488',
+        'on-secondary': '#00201D',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003732',
+        'tertiary': '#D97706',
+        'on-tertiary': '#2F1500',
+        'tertiary-container': '#FEF3C7',
+        'on-tertiary-container': '#4D2600',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#166534',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#92400E',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F8FAFC',
+        'on-surface-secondary': '#334155',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '40px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col w-full overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Navbar Sticky (Shell Parity Mobile) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="#beranda" class="flex items-center gap-gutter-sm rounded-lg">
+          <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">LPPM Universitas</span>
+        </a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-surface text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-drawer" aria-label="Menu mobile" hidden class="bg-surface border-t border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#beranda" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary">Beranda</a>
+        <a href="#info-hibah" class="px-3 py-2 rounded-lg font-label text-label-lg bg-secondary-container text-on-secondary-container">Info Hibah</a>
+        <a href="#berita" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant">Berita</a>
+        <a href="#pengumuman" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant">Pengumuman</a>
+        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 border border-primary text-primary font-label text-label-lg rounded-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full min-w-0">
+
+      <!-- 1. Header Halaman -->
+      <section class="bg-surface border-b border-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-body text-body-md text-on-surface-variant">
+          <a href="#beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-primary font-label text-label-md">Info Hibah</span>
+        </nav>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+          Info Hibah Penelitian &amp; Pengabdian
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Telusuri seluruh skema pendanaan riset dan pengabdian masyarakat LPPM.
+        </p>
+      </section>
+
+      <!-- 2. Bar Filter & Pencarian (Vertical Full-Width, min-h 44px, tanpa overflow) -->
+      <section class="w-full px-gutter-md pt-gutter-lg box-border">
+        <form class="w-full min-w-0 box-border bg-surface border border-outline-variant rounded-xl shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="w-full min-w-0 flex flex-col gap-1">
+            <label for="search-mob" class="font-label text-label-md text-on-surface-variant">Cari Judul atau Skema</label>
+            <div class="relative w-full min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="search-mob" type="text" placeholder="Contoh: Riset Terapan..." class="w-full min-w-0 box-border min-h-[44px] pl-9 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+            </div>
+          </div>
+
+          <div class="w-full min-w-0 flex flex-col gap-1">
+            <label for="kat-mob" class="font-label text-label-md text-on-surface-variant">Kategori</label>
+            <select id="kat-mob" class="w-full min-w-0 box-border min-h-[44px] px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option value="all">Semua Kategori</option>
+              <option value="penelitian">Penelitian</option>
+              <option value="pengabdian">Pengabdian</option>
+            </select>
+          </div>
+
+          <div class="w-full min-w-0 flex flex-col gap-1">
+            <label for="status-mob" class="font-label text-label-md text-on-surface-variant">Status</label>
+            <select id="status-mob" class="w-full min-w-0 box-border min-h-[44px] px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option value="all">Semua Status</option>
+              <option value="dibuka">Dibuka</option>
+              <option value="segera">Segera</option>
+              <option value="ditutup">Ditutup</option>
+            </select>
+          </div>
+
+          <div class="w-full min-w-0 flex flex-col gap-1">
+            <label for="tahun-mob" class="font-label text-label-md text-on-surface-variant">Tahun Anggaran</label>
+            <select id="tahun-mob" class="w-full min-w-0 box-border min-h-[44px] px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body text-body-md text-on-surface">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+
+          <div class="w-full flex flex-col gap-gutter-xs pt-1">
+            <button type="button" class="w-full min-h-[44px] inline-flex items-center justify-center bg-secondary text-on-secondary font-label text-label-lg rounded-lg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Terapkan Filter</span>
+            </button>
+            <button type="button" class="w-full min-h-[44px] inline-flex items-center justify-center bg-surface text-primary border border-outline-variant font-label text-label-lg rounded-lg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Grid Daftar Hibah (1 Kolom Stack) -->
+      <section class="w-full px-gutter-md py-gutter-lg flex flex-col gap-gutter-md box-border">
+
+        <article class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+          <div class="h-1.5 w-full bg-secondary"></div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label text-label-md rounded-full">Penelitian</span>
+              <span class="px-3 py-1 bg-status-open text-on-status-open font-label text-label-md rounded-full">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Hibah Riset Unggulan Terapan</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Skema Terapan • Dana Internal LPPM</p>
+            <div class="flex items-center justify-between bg-primary-container border border-primary/15 rounded-lg px-3 py-2.5">
+              <span class="inline-flex items-center gap-1.5 text-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-secondary-container" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Plafon Maksimal</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 150.000.000</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Pendanaan riset hilirisasi prototipe teknologi bersama mitra industri untuk kesiapan komersialisasi.
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-xs">
+              <div class="inline-flex items-center gap-1 text-on-tertiary-container bg-tertiary-container border border-tertiary/30 px-2.5 py-1 rounded-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Batas: 30 Apr 2026</span>
+              </div>
+              <a href="#detail-hibah" class="px-4 py-2 bg-primary text-on-primary font-label text-label-lg rounded-lg shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+          <div class="h-1.5 w-full bg-tertiary"></div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container font-label text-label-md rounded-full">Pengabdian</span>
+              <span class="px-3 py-1 bg-status-open text-on-status-open font-label text-label-md rounded-full">Dibuka</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Pemberdayaan Desa Mandiri Inovasi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Skema Kemitraan • DRTPM Kemendikbudristek</p>
+            <div class="flex items-center justify-between bg-primary-container border border-primary/15 rounded-lg px-3 py-2.5">
+              <span class="inline-flex items-center gap-1.5 text-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-secondary-container" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Plafon Maksimal</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 65.000.000</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Implementasi teknologi tepat guna dan pendampingan manajemen usaha bagi kelompok masyarakat desa binaan.
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-xs">
+              <div class="inline-flex items-center gap-1 text-on-tertiary-container bg-tertiary-container border border-tertiary/30 px-2.5 py-1 rounded-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Batas: 22 Apr 2026</span>
+              </div>
+              <a href="#detail-hibah" class="px-4 py-2 bg-primary text-on-primary font-label text-label-lg rounded-lg shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+          <div class="h-1.5 w-full bg-secondary"></div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label text-label-md rounded-full">Penelitian</span>
+              <span class="px-3 py-1 bg-status-upcoming text-on-status-upcoming font-label text-label-md rounded-full">Segera</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Riset Kolaborasi Industri Nasional</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Skema Matching Fund • Mitra Industri</p>
+            <div class="flex items-center justify-between bg-primary-container border border-primary/15 rounded-lg px-3 py-2.5">
+              <span class="inline-flex items-center gap-1.5 text-primary">
+                <span class="material-symbols-outlined text-[18px] text-on-secondary-container" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Plafon Maksimal</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 200.000.000</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Skema pendanaan bersama antara LPPM dan sektor industri untuk riset terapan skala pilot pabrik.
+            </p>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-xs">
+              <div class="inline-flex items-center gap-1 text-on-primary-container bg-primary-container border border-primary/20 px-2.5 py-1 rounded-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Batas: 18 Mei 2026</span>
+              </div>
+              <a href="#detail-hibah" class="px-4 py-2 bg-primary text-on-primary font-label text-label-lg rounded-lg shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Paginasi -->
+        <nav aria-label="Paginasi daftar hibah" class="pt-gutter-sm flex items-center justify-between gap-1">
+          <button type="button" class="px-3 py-2 bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md rounded-lg">Sebelumnya</button>
+          <div class="flex items-center gap-1">
+            <button type="button" aria-current="page" class="w-9 h-9 bg-primary text-on-primary font-label text-label-md rounded-lg tabular-nums">1</button>
+            <button type="button" class="w-9 h-9 bg-surface border border-outline-variant text-primary font-label text-label-md rounded-lg tabular-nums">2</button>
+            <button type="button" class="w-9 h-9 bg-surface border border-outline-variant text-primary font-label text-label-md rounded-lg tabular-nums">3</button>
+          </div>
+          <button type="button" class="px-3 py-2 bg-surface border border-outline-variant text-primary font-label text-label-md rounded-lg">Berikutnya</button>
+        </nav>
+
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity Mobile) -->
+    <footer class="bg-primary text-on-primary px-gutter-md py-section-mobile flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">LPPM Universitas</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Lembaga Penelitian dan Pengabdian kepada Masyarakat.</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kontak &amp; Alamat</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Gedung Rektorat Lt. 3, Jl. Pendidikan No. 12</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Email: lppm@universitas.ac.id</p>
+      </div>
+      <div class="pt-gutter-md border-t border-on-primary/20">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">© 2026 LPPM Universitas.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const isOpen = !drawer.hasAttribute('hidden');
+        if (isOpen) { drawer.setAttribute('hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); }
+        else { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    })();
+  </script>
+
+
+</body></html>

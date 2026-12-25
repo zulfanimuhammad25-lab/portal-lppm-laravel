@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Portal Resmi LPPM Universitas (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'secondary': '#0D9488',
+        'on-secondary': '#00201D',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#003732',
+        'tertiary': '#D97706',
+        'on-tertiary': '#2F1500',
+        'tertiary-container': '#FEF3C7',
+        'on-tertiary-container': '#4D2600',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#166534',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#92400E',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F8FAFC',
+        'on-surface-secondary': '#334155',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F8FAFC',
+        'on-surface-container': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '40px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col w-full" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Navbar Sticky (Mobile 360px + Drawer Menu) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="#beranda" class="flex items-center gap-gutter-sm rounded-lg">
+          <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">LPPM Universitas</span>
+        </a>
+
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-surface text-primary hover:bg-surface-secondary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Vertical Drawer Menu -->
+      <nav id="mobile-drawer" aria-label="Menu mobile" hidden class="bg-surface border-t border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#beranda" class="px-3 py-2 rounded-lg font-label text-label-lg text-primary hover:bg-surface-secondary">Beranda</a>
+        <a href="#sambutan" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant hover:bg-surface-secondary">Profil</a>
+        <a href="#info-hibah" class="px-3 py-2 rounded-lg font-label text-label-lg bg-secondary-container text-on-secondary-container">Info Hibah</a>
+        <a href="#berita" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant hover:bg-surface-secondary">Berita</a>
+        <a href="#pengumuman" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant hover:bg-surface-secondary">Pengumuman</a>
+        <a href="#program-studi" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant hover:bg-surface-secondary">Program Studi</a>
+        <a href="#fasilitas" class="px-3 py-2 rounded-lg font-label text-label-lg text-on-surface-variant hover:bg-surface-secondary">Fasilitas</a>
+        <button type="button" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 border border-primary text-primary font-label text-label-lg rounded-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Section (Mobile) -->
+      <section id="beranda" class="relative bg-primary text-on-primary overflow-hidden py-section-mobile px-gutter-md">
+        <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="academic-grid-mobile" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-width="1"></path>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#academic-grid-mobile)"></rect>
+        </svg>
+
+        <div class="relative flex flex-col gap-gutter-md">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary text-balance">
+            Mendorong Riset Unggul dan Pengabdian Berdampak
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container text-pretty">
+            Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) memfasilitasi pendanaan hibah, inovasi, dan pemberdayaan masyarakat.
+          </p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <a href="#info-hibah" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 bg-secondary text-on-secondary font-label text-label-lg rounded-lg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Info Hibah</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#visi-misi" class="w-full inline-flex items-center justify-center px-4 py-2.5 border border-on-primary/50 text-on-primary font-label text-label-lg rounded-lg">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Profil &amp; Visi Misi</span>
+            </a>
+          </div>
+
+          <!-- 3 Statistik Ringkas -->
+          <div class="grid grid-cols-1 gap-gutter-sm pt-gutter-sm">
+            <div class="bg-surface text-on-surface rounded-xl p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Hibah Aktif</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">12 Skema</span>
+            </div>
+            <div class="bg-surface text-on-surface rounded-xl p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Judul Penelitian</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">348 Judul</span>
+            </div>
+            <div class="bg-surface text-on-surface rounded-xl p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Program Pengabdian</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">124 Program</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sorotan Info Hibah (1 Kolom Stack) -->
+      <section id="info-hibah" class="px-gutter-md py-section-mobile flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+            Info Hibah Penelitian &amp; Pengabdian Terbaru
+          </h2>
+          <a href="#info-hibah" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-secondary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Semua Hibah</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Card 1 -->
+          <article class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Penelitian</span>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 bg-status-open text-on-status-open font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Dibuka</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Hibah Riset Unggulan Terapan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sumber: Dana Internal LPPM Universitas</p>
+            </div>
+            <div class="bg-surface-secondary rounded-lg p-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plafon Maksimal</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 150.000.000</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">30 Apr 2026</span>
+              </div>
+              <button type="button" class="px-4 py-2 bg-primary text-on-primary font-label text-label-lg rounded-lg">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Detail Hibah</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center px-3 py-1 bg-tertiary-container text-on-tertiary-container font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Pengabdian</span>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 bg-status-upcoming text-on-status-upcoming font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Segera</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Pemberdayaan Desa Mandiri Inovasi</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sumber: DRTPM Kemendikbudristek</p>
+            </div>
+            <div class="bg-surface-secondary rounded-lg p-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plafon Maksimal</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 65.000.000</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">18 Mei 2026</span>
+              </div>
+              <button type="button" class="px-4 py-2 bg-primary text-on-primary font-label text-label-lg rounded-lg">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Detail Hibah</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Penelitian</span>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 bg-status-closed text-on-status-closed font-label text-label-md rounded-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ditutup</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Hibah Publikasi Bereputasi Q1</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sumber: Dana Padanan Mitra Industri</p>
+            </div>
+            <div class="bg-surface-secondary rounded-lg p-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Plafon Maksimal</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">Rp 90.000.000</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">12 Feb 2026</span>
+              </div>
+              <button type="button" class="px-4 py-2 bg-surface text-primary border border-outline-variant font-label text-label-lg rounded-lg">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Detail Hibah</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Sambutan Ketua LPPM (Tumpuk Vertikal) -->
+      <section id="sambutan" class="bg-surface border-y border-outline-variant px-gutter-md py-section-mobile flex flex-col gap-gutter-md">
+        <img src="images/image_1.png" alt="Potret Ketua LPPM Prof. Dr. Ir. Hendrawan Wijaya, M.T." class="w-full h-72 object-cover rounded-xl border border-outline-variant">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+          Sambutan Ketua LPPM
+        </h2>
+        <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+          “Riset dan pengabdian kepada masyarakat adalah napas perguruan tinggi dalam menjawab tantangan zaman. Kami berkomitmen menghadirkan tata kelola hibah yang akuntabel dan berdampak nyata.”
+        </blockquote>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Prof. Dr. Ir. Hendrawan Wijaya, M.T.</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ketua LPPM Universitas</span>
+        </div>
+      </section>
+
+      <!-- 5. Visi & Misi -->
+      <section id="visi-misi" class="px-gutter-md py-section-mobile flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-outline-variant border-l-4 border-l-secondary rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container uppercase">Visi LPPM</span>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">
+            Menjadi pusat unggulan riset terapan dan pengabdian masyarakat bertaraf internasional yang berakar pada inovasi lokal.
+          </h2>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Misi Strategis</h2>
+          <ol class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">1</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                Meningkatkan kualitas penelitian berorientasi publikasi bereputasi dan kekayaan intelektual.
+              </p>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">2</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                Mengembangkan pengabdian masyarakat berbasis hilirisasi riset untuk penguatan UMKM mitra.
+              </p>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="w-6 h-6 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">3</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+                Memperluas jejaring kemitraan riset lintas disiplin dengan industri dan pemerintah daerah.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. Berita Terbaru & Pengumuman (Tumpuk) -->
+      <section id="berita" class="bg-surface border-y border-outline-variant px-gutter-md py-section-mobile flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Berita Terbaru</h2>
+
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <article class="bg-surface-secondary border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_2.png" alt="Peneliti universitas berkolaborasi di laboratorium modern" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">22 Maret 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Tim Riset Material Raih Pendanaan Konsorsium Nasional</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Inovasi baterai ramah lingkungan menembus seleksi hibah kompetitif 2026.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-secondary border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_3.png" alt="Dosen dan mahasiswa membimbing pelaku UMKM desa" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">18 Maret 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Pendampingan Digitalisasi 40 UMKM Desa Mitra</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Program pengabdian terpadu memfasilitasi pemasaran daring usaha lokal.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-secondary border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_4.png" alt="Seminar nasional inovasi dan hilirisasi riset" class="w-full aspect-video object-cover">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">11 Maret 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Simposium Hilirisasi Paten dan Inovasi Kampus</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Lebih dari 200 peneliti dan mitra industri membahas komersialisasi riset.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="pengumuman" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Pengumuman</h2>
+          <div class="bg-surface-secondary border border-outline-variant rounded-xl divide-y divide-outline-variant">
+            <article class="p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-tertiary-container text-on-tertiary-container font-label text-label-md rounded-full">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">push_pin</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Penting</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">24 Mar 2026</span>
+              </div>
+              <a href="#info-hibah" class="font-title text-title-md text-primary">Perpanjangan Batas Unggah Proposal Gelombang I</a>
+            </article>
+            <article class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">19 Mar 2026</span>
+              <a href="#info-hibah" class="font-title text-title-md text-primary">Jadwal Klinik Penyusunan RAB dan Luaran Wajib</a>
+            </article>
+            <article class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">14 Mar 2026</span>
+              <a href="#info-hibah" class="font-title text-title-md text-primary">Pemutakhiran Panduan Pengabdian Masyarakat 2026</a>
+            </article>
+            <article class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">05 Mar 2026</span>
+              <a href="#info-hibah" class="font-title text-title-md text-primary">Penerima Insentif Publikasi Jurnal Periode I</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Program Studi & Fasilitas Riset -->
+      <section id="program-studi" class="px-gutter-md py-section-mobile flex flex-col gap-section-mobile">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Program Studi Mitra</h2>
+          <div class="grid grid-cols-1 gap-gutter-sm items-stretch">
+            <article class="h-full bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container font-label text-label-md rounded-full">S1</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fakultas Teknik</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Teknik Informatika</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary pt-2 border-t border-outline-variant/60">Fokus: Kecerdasan Buatan &amp; Sistem Cerdas</p>
+            </article>
+            <article class="h-full bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container font-label text-label-md rounded-full">D4</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Vokasi</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Teknologi Rekayasa Energi</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary pt-2 border-t border-outline-variant/60">Fokus: Energi Terbarukan &amp; Efisiensi Industri</p>
+            </article>
+            <article class="h-full bg-surface border border-outline-variant rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 bg-primary-container text-on-primary-container font-label text-label-md rounded-full">S2</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pascasarjana</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Magister Agroteknologi</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary pt-2 border-t border-outline-variant/60">Fokus: Ketahanan Pangan &amp; Pertanian Presisi</p>
+            </article>
+          </div>
+        </div>
+
+        <div id="fasilitas" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Fasilitas &amp; Pusat Studi</h2>
+          <div class="grid grid-cols-1 gap-gutter-md items-stretch">
+            <article class="h-full bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_5.png" alt="Laboratorium Riset Terpadu" class="w-full aspect-video object-cover shrink-0">
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-xs flex-1">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Laboratorium Riset Terpadu</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Gedung Sains Terpadu Lt. 2</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Fasilitas karakterisasi material dan uji mutu pangan terakreditasi.</p>
+              </div>
+            </article>
+            <article class="h-full bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_6.png" alt="Pusat Inkubasi dan Hilirisasi" class="w-full aspect-video object-cover shrink-0">
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-xs flex-1">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Pusat Inkubasi &amp; Hilirisasi</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Gedung Inovasi Kampus Timur</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Pendampingan paten, lisensi teknologi, dan inkubasi startup dosen.</p>
+              </div>
+            </article>
+            <article class="h-full bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+              <img src="images/image_7.png" alt="Lab Komputasi dan Sains Data" class="w-full aspect-video object-cover shrink-0">
+              <div class="p-gutter-md flex flex-col justify-between gap-gutter-xs flex-1">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Lab Komputasi &amp; Sains Data</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Gedung Teknologi Informasi Lt. 4</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">Klaster komputasi GPU untuk simulasi dan riset kecerdasan buatan.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Footer (1 Kolom Mobile) -->
+    <footer class="bg-primary text-on-primary px-gutter-md py-section-mobile flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">LPPM Universitas</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">
+          Lembaga Penelitian dan Pengabdian kepada Masyarakat.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Tautan Cepat</span>
+        <a href="#info-hibah" class="font-body text-body-md text-primary-container">Info Hibah</a>
+        <a href="#berita" class="font-body text-body-md text-primary-container">Berita &amp; Pengumuman</a>
+        <a href="#fasilitas" class="font-body text-body-md text-primary-container">Fasilitas Riset</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Kontak &amp; Alamat</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Gedung Rektorat Lt. 3, Jl. Pendidikan No. 12</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Email: lppm@universitas.ac.id</p>
+      </div>
+      <div class="pt-gutter-md border-t border-on-primary/20">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">© 2026 LPPM Universitas.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', () => {
+        const isOpen = !drawer.hasAttribute('hidden');
+        if (isOpen) {
+          drawer.setAttribute('hidden', 'true');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          drawer.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
