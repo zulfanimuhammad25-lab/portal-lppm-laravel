@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Vercel meneruskan HTTPS via X-Forwarded-Proto; tanpa ini URL aset jadi http://
+        // dan browser memblokir CSS/JS sebagai mixed content.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);
